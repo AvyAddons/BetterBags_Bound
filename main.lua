@@ -39,6 +39,7 @@ local CreateFrame = _G.CreateFrame
 
 -- Default settings.
 -----------------------------------------------------------
+---@class BoundDB
 addon.db = {
 	enableBop = false,
 	enableWue = true,
@@ -76,6 +77,7 @@ addon.eventFrame:SetScript("OnEvent", function(_, event, ...)
 		if name == addonName then
 			addon.eventFrame:UnregisterEvent("ADDON_LOADED")
 			if type(BetterBags_Bound_SavedVars) ~= "table" then BetterBags_Bound_SavedVars = {} end
+			---@type BoundDB
 			local db = BetterBags_Bound_SavedVars
 			for key in pairs(addon.db) do
 				--  If our option is not present, set default value
